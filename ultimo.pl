@@ -11,3 +11,9 @@ max([H | L], M) :- max(L, M1), (H>M1 -> M=H ; M=M1).
 % QUESTÃO 12
 anexa([], L2, L2).
 anexa([X | L1], L2, [X| NL]) :- anexa(L1, L2, NL).
+
+% QUESTÃO 13
+% inv([X | []], [X]).
+% inv([X,Y | []], R) :- anexa([Y], [X], R).
+inv([], []).
+inv([X | L], R) :- inv(L, R1), anexa(R1, [X], R).
